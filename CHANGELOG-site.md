@@ -116,3 +116,44 @@ Positioning: Growx Era serves small and mid-sized businesses (SMBs) in the GCC. 
 | "all sectors" | no matches | none |
 
 Not changed on purpose: the diagnostic and case-study pages keep their current copy, and the other home sections still say "your business". The Open Graph image and layout metadata did not contain the old sentences.
+
+## Part 4. Private Studio removed (PROPOSAL, branch `site/remove-studio`)
+
+The owner asked to remove the private Studio (the /studio and /access pages and the LinkedIn post tool on the agent host). No public page imported Studio code, so the public site is unchanged.
+
+**Restore:** everything below is in git history. The last commit before this change is `f50f2cbbe512997956eb77986aaecbdc3cb997bf` (`main` after PR #25). To bring any path back: `git checkout f50f2cbbe512997956eb77986aaecbdc3cb997bf -- <path>`. To undo the whole removal, revert the merge commit of this PR.
+
+### Removed
+
+| Path | What it was |
+|------|-------------|
+| `src/app/studio` | Studio pages and server actions |
+| `src/app/access` | Owner sign-in and setup pages |
+| `src/app/api/studio` | Scheduled-publish route |
+| `src/lib/studio` | Studio logic, fonts, and its unit tests |
+| `src/components/studio` | Studio components |
+| `src/proxy.ts` | Host routing for the Studio address |
+| `e2e/` (`studio.spec.ts`, `global-setup.ts`) | Studio browser tests |
+| `playwright.config.ts` | Browser test config |
+| `scripts/studio-setup-link.mjs` | Owner setup-link script (the `scripts/` folder is now gone) |
+| `docs/studio` | Studio planning and runbook docs |
+
+### Edited
+
+| File | Change |
+|------|--------|
+| `next.config.ts` | Removed the Studio host headers, `outputFileTracingIncludes` and the Server Actions body-size limit (only Studio uploads used it; no public page uses Server Actions). Kept the `/specialist` to `/advisor` redirect. |
+| `.github/workflows/ci.yml` | Removed the `e2e` job and the `claude/studio-*` push trigger. Lint now runs on `src` only, because `scripts/` no longer exists. |
+| `package.json`, `package-lock.json` | Removed the `test:e2e` script and the `@playwright/test` dependency (done with `npm uninstall`). No package was added. |
+| `src/lib/server/deployment.test.ts` | Kept the tests that do not import Studio code (the production-only data guard). Removed the two tests that imported removed Studio modules. |
+| `README.md` | Removed the row that pointed at the removed Studio folders. |
+
+### Kept on purpose
+
+- `supabase/migrations` and `supabase/activation`: the database keeps its history and the `li_*` tables.
+- `docs/linkedin-agent`: kept as asked.
+- `src/lib/server/store.ts` and `src/lib/server/deployment.ts`: they still list the `li_*` tables and block them on non-production deployments, so a preview cannot touch that data.
+- `HideOnLanding.tsx` and `layout.tsx`: the `HideInStudio` wrapper still matches `/studio` and `/access`, which now return 404. Harmless, left to keep the public layout untouched.
+- `.env.example` and `.gitignore`: still mention the Studio variables and Playwright output. Documentation only.
+
+Open PR #24 (Studio weekly plan) will conflict with this removal. It was not touched.

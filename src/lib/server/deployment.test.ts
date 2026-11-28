@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => ({ value: "a".repeat(43) }) }), headers: async () => new Headers({ host: "agent.growxera.com" }) }));
 
 import { studioDataBlocked } from "./deployment";
 
@@ -26,7 +25,6 @@ describe("studio data stays on the production deployment", () => {
     vi.stubEnv("SUPABASE_URL", "https://example.invalid");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-key");
     vi.stubEnv("VERCEL_ENV", vercelEnv);
-    vi.stubEnv("STUDIO_OWNER_EMAIL", "owner@example.com");
     for (const [k, v] of Object.entries(extra)) vi.stubEnv(k, v);
     const fetchMock = vi.fn(async () => new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } }));
     vi.stubGlobal("fetch", fetchMock);
@@ -48,27 +46,11 @@ describe("studio data stays on the production deployment", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it("on a preview the studio is off, nobody counts as signed in, and the scheduler doesn't exist", async () => {
-    const { fetchMock } = await previewWithDatabase("preview");
-    const { studioStorageError } = await import("@/lib/studio/owner");
-    expect(studioStorageError()).toMatch(/production deployment/);
-    const { studioOwner } = await import("@/lib/studio/access");
-    expect(await studioOwner()).toBeNull();
-    const { POST } = await import("@/app/api/studio/publish-due/route");
-    const res = await POST(new Request("https://preview.example/api/studio/publish-due", { method: "POST", headers: { Authorization: `Bearer ${"s".repeat(40)}` } }));
-    expect(res.status).toBe(404);
-    const { getObject } = await import("@/lib/studio/assets");
-    await expect(getObject("media/x.png")).rejects.toThrow(/production deployment/);
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
-
   it("production and an explicitly isolated preview database work as before", async () => {
     for (const [env, extra] of [["production", {}], ["preview", { STUDIO_DATABASE: "isolated" }]] as const) {
       const { fetchMock, store } = await previewWithDatabase(env, extra);
       await store.select("li_actions", []);
       expect(fetchMock).toHaveBeenCalledTimes(1);
-      const { studioStorageError } = await import("@/lib/studio/owner");
-      expect(studioStorageError()).toBeNull();
       vi.resetModules();
       vi.unstubAllGlobals();
     }
