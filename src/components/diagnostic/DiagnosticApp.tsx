@@ -166,7 +166,7 @@ export function DiagnosticApp() {
   async function submit(final: Answers) {
     setPhase("submitting");
     setSubmitError(null);
-    track("diagnostic_completed", { business_model: String(final.businessModel ?? "") });
+    track("diagnostic_submitted", { business_model: String(final.businessModel ?? "") });
     try {
       const res = await fetch("/api/diagnostic", {
         method: "POST",
@@ -175,6 +175,7 @@ export function DiagnosticApp() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        track("diagnostic_failed", { error_type: data.fields ? "validation" : "server" });
         if (data.fields) {
           // Send the visitor back to the first page with a problem.
           const idx = pages.findIndex((p) => p.ids.some((id) => data.fields[id]));
@@ -190,6 +191,7 @@ export function DiagnosticApp() {
       setReport(data.report);
       setSavedToAccount(!!data.savedToAccount);
       setPhase("results");
+      track("diagnostic_completed", { business_model: String(final.businessModel ?? "") });
       track("diagnostic_score_generated", {
         sessionId: data.sessionId,
         score: data.preview.overallScore,
@@ -198,6 +200,7 @@ export function DiagnosticApp() {
       });
       scrollTop();
     } catch {
+      track("diagnostic_failed", { error_type: "network" });
       setSubmitError("We couldn't reach the server. Check your connection and try again.");
       setPhase("questions");
     }

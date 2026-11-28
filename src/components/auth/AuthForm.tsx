@@ -74,8 +74,7 @@ export function AuthForm({ mode, next, defaultEmail = "" }: { mode: "login" | "s
         <h2 className="mt-3 text-h3 font-semibold">Check your email.</h2>
         <p className="mt-3 text-ink-2">
           We sent you a secure login link. If <strong className="text-ink">{sentTo}</strong>{" "}
-          {mode === "login" ? "has an account" : "is correct"}, it will arrive within a minute. The link works once and expires in
-          20 minutes.
+          {mode === "login" ? "has an account" : "is correct"}, check your inbox for the link. The link works once and expires in 20 minutes.
         </p>
         <p className="mt-4 text-sm text-ink-3">Nothing there? Check your spam or promotions folder.</p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">

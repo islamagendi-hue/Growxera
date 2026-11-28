@@ -9,6 +9,7 @@
  *   after the visitor has accepted analytics (see config/privacy.ts).
  */
 import { ANALYTICS_REQUIRES_CONSENT, POLICY_VERSION } from "@/config/privacy";
+import { gaPageLocation, gaProps } from "./ga";
 import { ATTRIBUTION_KEYS, type AnalyticsEvent, type Attribution, type AttributionContext } from "./events";
 
 const ATTR_KEY = "gx_attribution";
@@ -65,8 +66,31 @@ export function getConsent(): ConsentState | undefined {
 
 export function setConsent(analytics: boolean) {
   write(ls(), CONSENT_KEY, { analytics, version: POLICY_VERSION, at: new Date().toISOString() });
+  if (analytics) ensureGtag();
   window.gtag?.("consent", "update", { analytics_storage: analytics ? "granted" : "denied" });
   window.dispatchEvent(new Event(CONSENT_EVENT));
+}
+
+/**
+ * Creates window.dataLayer and the gtag stub as soon as analytics consent exists, before the first
+ * track() call and before gtag.js has loaded, so early events are queued instead of lost. The queue
+ * starts with js and config, so gtag.js processes everything in the right order when it arrives.
+ * The measurement ID comes from NEXT_PUBLIC_GA4_ID; without it only the stub and dataLayer exist.
+ * Safe to call many times.
+ */
+export function ensureGtag() {
+  if (typeof window === "undefined" || window.gtag) return;
+  window.dataLayer = window.dataLayer ?? [];
+  window.gtag = function gtag() {
+    // gtag.js reads the arguments object itself; pushing an array would be ignored.
+    // eslint-disable-next-line prefer-rest-params
+    (window.dataLayer as unknown[]).push(arguments);
+  };
+  const id = process.env.NEXT_PUBLIC_GA4_ID;
+  if (id) {
+    window.gtag("js", new Date());
+    window.gtag("config", id, { page_location: gaPageLocation(window.location.href) });
+  }
 }
 
 export function analyticsAllowed(): boolean {
@@ -111,9 +135,12 @@ export function track(event: AnalyticsEvent, props: Props = {}) {
     attribution: getAttribution().last ?? {},
     ts: new Date().toISOString(),
   };
+  ensureGtag();
+  // GA4 gets a short list of properties and a cleaned page address. /api/events below keeps everything.
+  const ga = gaProps(props);
   window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push({ event, ...props });
-  window.gtag?.("event", event, props);
+  window.dataLayer.push({ event, ...ga });
+  window.gtag?.("event", event, { ...ga, page_location: gaPageLocation(window.location.href) });
   const body = JSON.stringify(payload);
   try {
     if (navigator.sendBeacon) {

@@ -31,20 +31,20 @@ export default function Home() {
               <span className="block sm:inline">Building &amp; Scaling</span>
             </p>
             <h1 className="mt-6 text-display font-semibold">
-              Build Your Next Era of Growth<span className="text-accent">.</span>
+              Find what limits your growth, then fix it<span className="text-accent">.</span>
             </h1>
             <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              Find what limits your growth, then fix it or build what is missing. Made for small and mid-sized businesses
-              in the GCC.
+              We help SMBs in the GCC find what limits their growth, then fix it or build what&apos;s missing.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <CtaLink href="/diagnostic" cta="hero_diagnose">
-                Diagnose Your Growth
+                Start Free Growth Diagnostic
               </CtaLink>
               <CtaLink href="/how-we-work" cta="hero_how_we_work" variant="ghost" className="self-start sm:self-auto">
                 Explore How We Work
               </CtaLink>
             </div>
+            <p className="mt-4 text-sm text-ink-3">Free. About 8 minutes. &quot;I don&apos;t know&quot; is always an option.</p>
             <p className="mt-14 max-w-[46ch] border-l-2 border-accent pl-4 text-ink-2">
               We believe fixing the growth system often comes before buying more marketing.
             </p>

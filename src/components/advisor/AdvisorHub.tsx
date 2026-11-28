@@ -37,7 +37,7 @@ export function AdvisorHub({ signedIn, reportId, topic, bottleneck }: { signedIn
       <section id="ask" className="scroll-mt-24 bg-paper px-4 py-12 sm:px-8 sm:py-16">
         <p className="eyebrow">Ask an advisor</p>
         <h2 className="mt-3 text-h3 font-semibold">Send a question about your results</h2>
-        <p className="mt-2 text-ink-2">We reply by email, usually within one working day.</p>
+        <p className="mt-2 text-ink-2">We reply by email.</p>
         <div className="mt-8">
           <AskForm signedIn={signedIn} reportId={reportId} start={starter(topic, bottleneck)} />
         </div>

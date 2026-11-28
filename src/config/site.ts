@@ -4,9 +4,9 @@ import { SHOW_CASE_STUDIES } from "./flags";
 export const SITE = {
   name: "Growx Era",
   wordmark: { left: "GROWX", right: "ERA" },
-  title: "Growx Era | Growth Systems | Building & Scaling",
+  title: "Growx Era | Find what limits your growth",
   description:
-    "Growx Era helps small and mid-sized businesses in the GCC find what limits their growth, then fix it or build what is missing.",
+    "Take a free diagnostic to see your Growth Score and likely bottleneck. Growth work for SMBs in the GCC.",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")

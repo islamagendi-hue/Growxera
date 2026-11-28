@@ -25,9 +25,9 @@ export default function ExperimentationLab() {
       </Section>
       <Section
         tone="card"
-        eyebrow="How we run it"
+        eyebrow="How we'd run it"
         title="Ideas are cheap. A testing system is not."
-        lead="We prioritise with ICE (impact, confidence, ease), run a weekly testing cadence, and keep every result in one learning log, so wins compound and losses are only paid for once."
+        lead="We'd prioritise with ICE (impact, confidence, ease), test weekly and keep every result in one learning log."
         aside={<IceBacklog />}
       />
       <CtaBand source="experimentation_lab" />

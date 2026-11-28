@@ -42,12 +42,12 @@ const REPORT_PARTS = [
   ["مؤشر النمو", "من 0 إلى 100 عبر سبعة أبعاد للنمو."],
   ["عنق الزجاجة الرئيسي", "يُحدَّد حسب الأثر والشدة والاعتمادية، وليس مجرد أقل درجة."],
   ["حتى 10 توصيات", "مرتبة حسب الأثر وحجم الفجوة ومدى ملاءمتها لنشاطك."],
-  ["المقارنة والتقدم", "كيف تقارن بشركات مثلك، وما الذي تغيّر منذ آخر مرة."],
+  ["المقارنة والتقدم", "كيف تقارن أرقامك بنطاقاتنا المرجعية المبدئية، وما الذي تغيّر منذ آخر مرة."],
 ];
 
 const TOUR = [
   { title: "التشخيص", text: "سياق نشاطك أولاً، ثم أسئلة مصممة له، مع شرح لكل مقياس." },
-  { title: "تقريرك", text: "مؤشر النمو، وعنق الزجاجة الرئيسي، ومقارنتك بالمعيار المرجعي." },
+  { title: "تقريرك", text: "مؤشر النمو، وعنق الزجاجة الرئيسي، ومقارنتك بنطاقاتنا المرجعية المبدئية." },
   { title: "التوصيات", text: "عشر توصيات كحد أقصى، مرتبة حسب الأثر وحجم الفجوة ومدى ملاءمتها لنشاطك." },
   { title: "حسابك وسجلك", text: "كل تشخيص يُحفظ كما كان في يومه، ولا يُستبدل شيء." },
   { title: "مقارنة التقدم", text: "السابق مقابل الحالي: كل مجال ومقياس ومعيار تغيّر." },
@@ -63,7 +63,7 @@ const HOW = [
 const STAGES = [
   { name: "تشخيص النمو", line: "نحدد المشكلة.", text: "مشروع مركّز يتحقق من عنق الزجاجة، ويقدّر حجم الفرصة، ويقدّم لك خارطة طريق مرتبة حسب الأولوية." },
   { name: "تحول النمو", line: "نصلح النظام.", text: "نعمل مع فريقك على إعادة بناء أجزاء نظام النمو التي حددها التشخيص، ونبني القياس الذي يثبت النتائج." },
-  { name: "شراكة النمو", line: "نبني ونتوسع مع فريقك.", text: "شراكة مستمرة: استراتيجية، وتجارب، وإشراف على التنفيذ، ومحاسبة على نتائج تجارية حقيقية." },
+  { name: "شراكة النمو", line: "نبني ونتوسع مع فريقك.", text: "شراكة مستمرة: استراتيجية، وتجارب، وإشراف على التنفيذ، بمقاييس مستهدفة نتفق عليها معك ونراجعها معاً. النتائج غير مضمونة." },
 ];
 
 const EXTRA = [
@@ -77,7 +77,7 @@ const EXTRA = [
     id: "tracking",
     name: "تنفيذ التتبع وخريطة الأحداث",
     line: "بيانات تثق بها قبل أن تتوسع.",
-    text: "نرسم خريطة لكل حدث مهم في مسار العميل، وننفّذ التتبع من البداية إلى النهاية، ونتأكد من دقة الإسناد (Attribution)، لتُبنى قرارات الإنفاق والتجارب على أرقام حقيقية. نفّذنا ذلك في كل مشروع عملنا عليه.",
+    text: "نرسم خريطة للأحداث المهمة في مسار العميل ونكتب خطة التتبع كاملة، ويتولى مطوّروك تنفيذها.",
   },
 ];
 
@@ -131,7 +131,7 @@ const FAQ = [
   },
   {
     q: "ما مدى دقة النتيجة؟",
-    a: "هو تشخيص مبدئي مبني على إجاباتك، ومقارن بنطاقات Growx Era المرجعية لنوع نشاطك. كلما أدخلت مقاييس أكثر، زادت ثقة البيانات. يوضح لك أين تبدأ؛ ويمكن لمستشار التحقق منه معك.",
+    a: "هو تشخيص مبدئي مبني على إجاباتك، ومقارن بنطاقاتنا المرجعية المبدئية لنوع نشاطك. كلما أدخلت مقاييس أكثر، زادت ثقة البيانات. يوضح لك أين تبدأ؛ ويمكن لمستشار التحقق منه معك.",
   },
   {
     q: "ماذا يحدث بعد أن أحصل على تقريري؟",
@@ -232,21 +232,22 @@ export default function ArabicHome() {
               <span className="block sm:inline">البناء والتوسع</span>
             </p>
             <h1 className="mt-6 max-w-[18ch] text-display font-semibold">
-              ابنِ المرحلة القادمة من نمو شركتك<span className="text-accent">.</span>
+              نحدد ما يعيق نمو شركتك، ثم نصلحه<span className="text-accent">.</span>
             </h1>
             <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              اعرف ما يحدّ من نموك، ثم أصلحه أو ابنِ ما ينقصك. مصمَّم للشركات الصغيرة والمتوسطة في دول الخليج.
+              نساعد الشركات الصغيرة والمتوسطة في الخليج على تحديد ما يعيق نموها، ثم إصلاحه أو بناء ما ينقصها.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <CtaLink href="/diagnostic" cta="ar_hero_diagnose">
-                شخّص نمو شركتك
+                ابدأ تشخيص النمو المجاني (بالإنجليزية)
               </CtaLink>
               <CtaLink href="/how-we-work" cta="ar_hero_how_we_work" variant="ghost" className="self-start sm:self-auto">
-                تعرّف على طريقة عملنا
+                تعرّف على طريقة عملنا (بالإنجليزية)
               </CtaLink>
             </div>
+            <p className="mt-4 text-sm text-ink-3">مجاني. حوالي 8 دقائق. خيار «لا أعرف» متاح دائماً.</p>
             <p className="mt-14 max-w-[46ch] border-r-2 border-accent pr-4 text-ink-2">
-              تحسين نظام النمو يحقق لشركتك غالباً نتائج أكبر من زيادة الإنفاق على التسويق.
+              نرى أن إصلاح نظام النمو يأتي غالباً قبل زيادة الإنفاق على التسويق.
             </p>
           </div>
           <div className="lg:pt-6">
@@ -260,7 +261,7 @@ export default function ArabicHome() {
         index="01"
         eyebrow="المشكلة"
         title="نادراً ما يتعطل النمو في مكان واحد."
-        lead="عندما يتوقف الإيراد، تكون ردة الفعل الأولى شراء مزيد من الزيارات. لكن المشكلة قد تكون في أي جزء من النظام، وضخ زيارات أكثر في نظام يتسرّب منه العملاء يجعله أغلى، لا أربح."
+        lead="عندما يتوقف الإيراد، تكون ردة الفعل الأولى شراء مزيد من الزيارات. لكن المشكلة قد تكون في أي جزء من النظام، وقد يرفع ضخ زيارات أكثر في نظام يتسرّب منه العملاء تكلفة كل عميل جديد."
       >
         <ul className="grid grid-cols-2 border-r border-t border-line sm:grid-cols-4">
           {PROBLEMS.map((p, i) => (
@@ -282,7 +283,7 @@ export default function ArabicHome() {
         index="02"
         eyebrow="نظام Growx Era"
         title="سبعة أبعاد. نظام نمو واحد."
-        lead="كل مشروع وكل تشخيص يعمل على الإطار نفسه، لنرى أين يتقيد النمو وما قيمة إصلاحه."
+        lead="التشخيص وعملنا يستخدمان الإطار نفسه، لنرى أين يتقيد النمو وما قيمة إصلاحه."
       >
         <ol className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-7">
           {SYSTEM.map((s, i) => (
@@ -307,7 +308,7 @@ export default function ArabicHome() {
         </ul>
         <div className="mt-10">
           <CtaLink href="/diagnostic" cta="ar_bottlenecks_diagnose" variant="secondary">
-            اكتشف عنق الزجاجة لديك
+            اكتشف عنق الزجاجة لديك (بالإنجليزية)
           </CtaLink>
         </div>
       </Block>
@@ -325,7 +326,7 @@ export default function ArabicHome() {
             </p>
             <div className="mt-10">
               <CtaLink href="/diagnostic" cta="ar_diagnostic_section_start">
-                ابدأ تشخيص النمو مجاناً
+                ابدأ تشخيص النمو مجاناً (بالإنجليزية)
               </CtaLink>
               <p className="mt-4 text-sm text-ink-3">مجاني · حوالي 8 دقائق · خيار «لا أعرف» متاح دائماً</p>
             </div>
@@ -359,10 +360,10 @@ export default function ArabicHome() {
         </ol>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
           <CtaLink href="/diagnostic" cta="ar_tour_start">
-            ابدأ تشخيص النمو مجاناً
+            ابدأ تشخيص النمو مجاناً (بالإنجليزية)
           </CtaLink>
           <CtaLink href="/advisor" cta="ar_tour_advisor" variant="ghost">
-            تحدث مع مستشار
+            تحدث مع مستشار (بالإنجليزية)
           </CtaLink>
         </div>
       </Block>
@@ -380,7 +381,7 @@ export default function ArabicHome() {
         </ol>
         <div className="mt-10">
           <CtaLink href="/how-we-work" cta="ar_how_we_work_more" variant="ghost">
-            كيف يسير المشروع
+            كيف يسير المشروع (بالإنجليزية)
           </CtaLink>
         </div>
       </Block>
@@ -414,7 +415,7 @@ export default function ArabicHome() {
               <p className="mt-2 max-w-2xl leading-relaxed text-ink-2">{s.text}</p>
             </div>
             <CtaLink href={`/services#${s.id}`} cta={`ar_${s.id}_more`} variant="ghost" className="shrink-0">
-              اعرف المزيد
+              اعرف المزيد (بالإنجليزية)
             </CtaLink>
           </div>
         ))}
@@ -477,7 +478,7 @@ export default function ArabicHome() {
           </ul>
           <div className="mt-10">
             <CtaLink href="/case-studies" cta="ar_case_studies_all" variant="ghost">
-              كل دراسات الحالة
+              كل دراسات الحالة (بالإنجليزية)
             </CtaLink>
           </div>
         </Block>
@@ -492,7 +493,7 @@ export default function ArabicHome() {
         lead="فرضيات ومقاييس قرار مصنّفة حسب نموذج العمل: تطبيقات الجوال، SaaS، المتاجر الإلكترونية، المنصات (Marketplace)، المطاعم والتوصيل، التعليم الإلكتروني، التقنية المالية، العقارات، العيادات، توليد العملاء المحتملين، والأعمال متعددة الفروع."
       >
         <CtaLink href="/experimentation-lab" cta="ar_lab" variant="ghost">
-          افتح معمل التجارب
+          افتح معمل التجارب (بالإنجليزية)
         </CtaLink>
       </Block>
 
@@ -521,7 +522,7 @@ export default function ArabicHome() {
           <h2 className="text-h2 font-semibold lg:col-span-8">اعرف ما يعيق نمو شركتك.</h2>
           <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
             <CtaLink href="/diagnostic" cta="ar_final_diagnose" variant="inverse" className="w-full sm:w-auto">
-              ابدأ تشخيص النمو
+              ابدأ تشخيص النمو (بالإنجليزية)
             </CtaLink>
             <CtaLink
               href={talkHref}
@@ -530,7 +531,7 @@ export default function ArabicHome() {
               variant="ghost"
               className="!text-paper decoration-paper/40 hover:decoration-paper"
             >
-              تواصل مع Growx Era
+              تواصل مع Growx Era (بالإنجليزية)
             </CtaLink>
           </div>
         </Container>
