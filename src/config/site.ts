@@ -6,7 +6,7 @@ export const SITE = {
   wordmark: { left: "GROWX", right: "ERA" },
   title: "Growx Era | Growth Systems | Building & Scaling",
   description:
-    "Growx Era helps ambitious businesses diagnose growth bottlenecks, build growth systems, and unlock their next stage of growth.",
+    "Growx Era helps small and mid-sized businesses in the GCC find what limits their growth, then fix it or build what is missing.",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")

@@ -90,3 +90,29 @@ Everything below is also still in `src/content/case-studies.ts`.
 2. `perfume-store-100k-to-700k-monthly`: A perfume store that grew monthly revenue from SAR 100K to SAR 700K. Monthly revenue 100K → 700K; Growth 7×; Sales channels 1 → 3 (website, Amazon, Meta).
 3. `multi-branch-lifecycle-crm`: A CRM automation system that lifted repeat bookings by 25% across 6 branches. Repeat bookings +25%; Churn −12%; New customers from referral 15%; Branches 6.
 4. `edtech-full-funnel-growth`: A full-funnel growth system that lifted conversions by 18%. Conversions +18%; Activation rate +20%; Email engagement +15%; Retention levers found 3.
+
+## Part 3. Positioning (PROPOSAL)
+
+Positioning: Growx Era serves small and mid-sized businesses (SMBs) in the GCC. Text only. No design, price, client or result was added. To restore any row, put the "Original" text back in the file named. Arabic rows should be read by a native speaker before this goes live.
+
+| # | File | Original | New | Reason |
+|---|------|----------|-----|--------|
+| P1 | `src/config/site.ts` (`SITE.description`, used for metadata) | Growx Era helps ambitious businesses diagnose growth bottlenecks, build growth systems, and unlock their next stage of growth. | Growx Era helps small and mid-sized businesses in the GCC find what limits their growth, then fix it or build what is missing. | Matches the SMB / GCC positioning. |
+| P2 | `src/app/page.tsx` (hero lead) | Diagnose what's holding your business back, discover your biggest growth opportunities, and build a system to capture them. | Find what limits your growth, then fix it or build what is missing. Made for small and mid-sized businesses in the GCC. | Same positioning. Drops "biggest opportunities", which implied a result. |
+| P3 | `src/config/chrome.ts` (EN footer tagline) | Growth systems for ambitious businesses across the world, from building to scaling. | Growth systems for small and mid-sized businesses in the GCC, from building to scaling. | "Across the world" does not match the GCC focus. |
+| P4 | `src/app/ar/page.tsx` (hero lead) | اكتشف ما يعيق نمو شركتك، وحدّد أكبر فرص النمو أمامك، وابنِ نظاماً يحققها. | اعرف ما يحدّ من نموك، ثم أصلحه أو ابنِ ما ينقصك. مصمَّم للشركات الصغيرة والمتوسطة في دول الخليج. | Arabic equivalent of P2. |
+| P5 | `src/app/ar/page.tsx` (metadata description) | تساعد Growx Era الشركات على تحديد ما يعيق نموها، وبناء نظام نمو يستثمر أفضل فرصها. | تساعد Growx Era الشركات الصغيرة والمتوسطة في دول الخليج على معرفة ما يحدّ من نموها، ثم إصلاحه أو بناء ما ينقصها. | Arabic equivalent of P1. |
+| P6 | `src/config/chrome.ts` (AR footer tagline) | نبني أنظمة نمو تساعد الشركات على التوسّع. | أنظمة نمو للشركات الصغيرة والمتوسطة في دول الخليج، من البناء إلى التوسّع. | Arabic equivalent of P3. |
+
+### Search for "ambitious businesses", "businesses across the world", "all sectors"
+
+| Where | Text | Action |
+|-------|------|--------|
+| `src/config/site.ts:9` | ambitious businesses | Changed (P1) |
+| `src/config/chrome.ts:32` | ambitious businesses across the world | Changed (P3) |
+| `README.md:3` | "…Partner for ambitious GCC businesses" | Left alone. Repo readme, not public site copy. |
+| `src/lib/diagnostic/questions.test.ts:43` | "every business type…" | Left alone. Test name, not copy. |
+| `src/lib/studio/fonts/LICENSE-*.txt` | "worldwide" | Left alone. Font licence text. |
+| "all sectors" | no matches | none |
+
+Not changed on purpose: the diagnostic and case-study pages keep their current copy, and the other home sections still say "your business". The Open Graph image and layout metadata did not contain the old sentences.

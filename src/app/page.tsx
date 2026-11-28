@@ -34,8 +34,8 @@ export default function Home() {
               Build Your Next Era of Growth<span className="text-accent">.</span>
             </h1>
             <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              Diagnose what&apos;s holding your business back, discover your biggest growth opportunities, and build a
-              system to capture them.
+              Find what limits your growth, then fix it or build what is missing. Made for small and mid-sized businesses
+              in the GCC.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <CtaLink href="/diagnostic" cta="hero_diagnose">

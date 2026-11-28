@@ -10,7 +10,7 @@ import { CountUp } from "@/components/ui/CountUp";
 
 export const metadata: Metadata = {
   title: { absolute: "Growx Era | أنظمة النمو | البناء والتوسع" },
-  description: "تساعد Growx Era الشركات على تحديد ما يعيق نموها، وبناء نظام نمو يستثمر أفضل فرصها.",
+  description: "تساعد Growx Era الشركات الصغيرة والمتوسطة في دول الخليج على معرفة ما يحدّ من نموها، ثم إصلاحه أو بناء ما ينقصها.",
   alternates: { canonical: "/ar", languages: { en: "/", ar: "/ar" } },
   openGraph: { locale: "ar_SA" },
 };
@@ -235,7 +235,7 @@ export default function ArabicHome() {
               ابنِ المرحلة القادمة من نمو شركتك<span className="text-accent">.</span>
             </h1>
             <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              اكتشف ما يعيق نمو شركتك، وحدّد أكبر فرص النمو أمامك، وابنِ نظاماً يحققها.
+              اعرف ما يحدّ من نموك، ثم أصلحه أو ابنِ ما ينقصك. مصمَّم للشركات الصغيرة والمتوسطة في دول الخليج.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <CtaLink href="/diagnostic" cta="ar_hero_diagnose">
