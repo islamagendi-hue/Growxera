@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { CaseStudyCards } from "@/components/home/CaseStudyCards";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -11,10 +13,11 @@ export const metadata: Metadata = {
   description: "How Growx Era diagnoses growth bottlenecks and what changes as a result.",
   alternates: { canonical: "/case-studies" },
   // Keep out of search results until real cases are published.
-  robots: { index: CASE_STUDIES.length > 0, follow: true },
+  robots: { index: SHOW_CASE_STUDIES && CASE_STUDIES.length > 0, follow: true },
 };
 
 export default function CaseStudies() {
+  if (!SHOW_CASE_STUDIES) notFound();
   return (
     <>
       <PageHero

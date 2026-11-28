@@ -6,6 +6,7 @@ import { buttonClass } from "@/components/ui/button";
 import { CountUp } from "@/components/ui/CountUp";
 import { Container, Section } from "@/components/ui/Section";
 import { TRACK_RECORD } from "@/content/case-studies";
+import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { FAQ } from "@/content/faq";
 import { track } from "@/lib/analytics/client";
 
@@ -124,19 +125,21 @@ export function DiagnosticLanding({ onStart, resume, topRef }: { onStart: () => 
       </Section>
 
       {/* TRACK RECORD */}
-      <Section tone="card" eyebrow="Track record" title="Built by operators who have done it.">
-        <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
-          {TRACK_RECORD.map((t) => (
-            <div key={t.label} className="flex flex-col-reverse bg-paper p-5 sm:p-6">
-              <dt className="mt-2 text-sm text-ink-3">{t.label}</dt>
-              <dd className="tabular whitespace-nowrap font-mono text-xl font-medium sm:text-3xl">
-                <CountUp value={t.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-3 text-xs text-ink-3">Track record of the Growx Era team in mobile apps, SaaS and e-commerce across KSA and the GCC.</p>
-      </Section>
+      {SHOW_CASE_STUDIES && (
+        <Section tone="card" eyebrow="Track record" title="Built by operators who have done it.">
+          <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+            {TRACK_RECORD.map((t) => (
+              <div key={t.label} className="flex flex-col-reverse bg-paper p-5 sm:p-6">
+                <dt className="mt-2 text-sm text-ink-3">{t.label}</dt>
+                <dd className="tabular whitespace-nowrap font-mono text-xl font-medium sm:text-3xl">
+                  <CountUp value={t.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-ink-3">Track record of the Growx Era team in mobile apps, SaaS and e-commerce across KSA and the GCC.</p>
+        </Section>
+      )}
 
       {/* FAQ */}
       <Section eyebrow="FAQ" title="Before you start.">

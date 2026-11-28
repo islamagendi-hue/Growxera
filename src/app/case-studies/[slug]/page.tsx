@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { Container } from "@/components/ui/Section";
 import { CASE_STUDIES, getCaseStudy } from "@/content/case-studies";
@@ -7,17 +8,17 @@ import { CountUp } from "@/components/ui/CountUp";
 import { CaseChart } from "@/components/visuals/CaseCharts";
 
 export function generateStaticParams() {
-  return CASE_STUDIES.map((c) => ({ slug: c.slug }));
+  return (SHOW_CASE_STUDIES ? CASE_STUDIES : []).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
-  const c = getCaseStudy((await params).slug);
+  const c = SHOW_CASE_STUDIES ? getCaseStudy((await params).slug) : undefined;
   if (!c) return {};
   return { title: c.title, description: `${[c.sector, c.market].filter(Boolean).join(" · ")}: ${c.result ?? c.title}`, alternates: { canonical: `/case-studies/${c.slug}` } };
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
-  const c = getCaseStudy((await params).slug);
+  const c = SHOW_CASE_STUDIES ? getCaseStudy((await params).slug) : undefined;
   if (!c) notFound();
   const sections = (
     [

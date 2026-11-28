@@ -14,7 +14,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How accurate is the result?",
-    a: "It's a preliminary diagnosis built from your own answers, compared with Growx Era's working benchmark ranges for your type of business. The more metrics you provide, the higher the data confidence. It points to where to look first; an advisor can validate it with you.",
+    a: "It's a preliminary diagnosis built from your own answers, compared with our preliminary reference ranges for your type of business. The more metrics you provide, the higher the data confidence. It points to where to look first; an advisor can validate it with you.",
   },
   {
     q: "What happens after I get my report?",

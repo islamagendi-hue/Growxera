@@ -1,10 +1,12 @@
+import { SHOW_CASE_STUDIES } from "./flags";
+
 /** Brand and site-wide settings. Public values only: never put secrets here. */
 export const SITE = {
   name: "Growx Era",
   wordmark: { left: "GROWX", right: "ERA" },
   title: "Growx Era | Growth Systems | Building & Scaling",
   description:
-    "Growx Era helps ambitious businesses diagnose growth bottlenecks, build growth systems, and unlock their next stage of growth.",
+    "Growx Era helps small and mid-sized businesses in the GCC find what limits their growth, then fix it or build what is missing.",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
@@ -20,7 +22,7 @@ export const SITE = {
 export const NAV = [
   { href: "/diagnostic", label: "Growth Diagnostic" },
   { href: "/how-we-work", label: "How it works" },
-  { href: "/case-studies", label: "Case studies" },
+  ...(SHOW_CASE_STUDIES ? [{ href: "/case-studies", label: "Case studies" }] : []),
   { href: "/advisor", label: "Talk to an advisor" },
 ];
 
