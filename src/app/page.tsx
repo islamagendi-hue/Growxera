@@ -6,6 +6,7 @@ import { ProductMockups } from "@/components/home/ProductMockups";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Container, Section } from "@/components/ui/Section";
 import { SITE } from "@/config/site";
+import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { TRACK_RECORD } from "@/content/case-studies";
 import { EXPERIMENTS } from "@/content/experiments";
 import { FAQ } from "@/content/faq";
@@ -45,7 +46,7 @@ export default function Home() {
               </CtaLink>
             </div>
             <p className="mt-14 max-w-[46ch] border-l-2 border-accent pl-4 text-ink-2">
-              A better growth system usually does more for a business than more marketing.
+              We believe fixing the growth system often comes before buying more marketing.
             </p>
           </div>
           <div className="lg:pt-6">
@@ -59,7 +60,7 @@ export default function Home() {
         index="01"
         eyebrow="The problem"
         title="Growth rarely breaks in one place."
-        lead="When revenue stalls, the instinct is to buy more traffic. But the constraint can sit anywhere in the system, and pushing more volume into a leaking system only makes each new customer more expensive."
+        lead="When revenue stalls, the instinct is to buy more traffic. But the constraint can sit anywhere in the system, and pushing more volume into a leaking system can make each new customer more expensive."
       >
         <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-4">
           {PROBLEM_ORIGINS.map((p, i) => (
@@ -81,7 +82,7 @@ export default function Home() {
         index="02"
         eyebrow="The Growx Era system"
         title="Seven dimensions. One growth system."
-        lead="Every engagement and every diagnostic runs on the same framework, so we can see where growth is constrained and what fixing it is worth."
+        lead="Our diagnostic and our work use the same framework, so we can see where growth is constrained and what fixing it is worth."
       >
         <GrowthSystem tone="paper" />
       </Section>
@@ -126,7 +127,7 @@ export default function Home() {
               ["Growth Score", "0–100 across seven growth dimensions."],
               ["Primary bottleneck", "Weighted by impact, severity and dependency, not just the lowest score."],
               ["Up to 10 recommendations", "Ranked by impact, the size of your gap and relevance to your business."],
-              ["Benchmarks and progress", "How you compare with businesses like yours, and what changed since last time."],
+              ["Benchmarks and progress", "How your figures compare with our preliminary reference ranges, and what changed since last time."],
             ].map(([t, d], i) => (
               <li key={t} className="bg-paper-2 p-6">
                 <span className="font-mono text-xs text-ink-3">0{i + 1}</span>
@@ -218,30 +219,32 @@ export default function Home() {
       </Section>
 
       {/* CASE STUDIES */}
-      <Section
-        index="07"
-        eyebrow="Case studies"
-        title="Problem. Diagnosis. Solution. Result."
-        lead="Every case study follows the same structure and leads with the numbers that matter: revenue, CAC, conversion, retention, AOV, LTV, payback and margin."
-      >
-        <div className="mb-10">
-          <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
-            {TRACK_RECORD.map((t) => (
-              <div key={t.label} className="flex flex-col-reverse bg-paper p-5 sm:p-6">
-                <dt className="mt-2 text-sm text-ink-3">{t.label}</dt>
-                <dd className="tabular whitespace-nowrap font-mono text-xl font-medium sm:text-3xl"><CountUp value={t.value} /></dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-xs text-ink-3">Track record of the Growx Era team in mobile apps, SaaS and e-commerce across KSA and the GCC.</p>
-        </div>
-        <CaseStudyCards limit={2} />
-        <div className="mt-10">
-          <CtaLink href="/case-studies" cta="case_studies_all" variant="ghost">
-            All case studies
-          </CtaLink>
-        </div>
-      </Section>
+      {SHOW_CASE_STUDIES && (
+        <Section
+          index="07"
+          eyebrow="Case studies"
+          title="Problem. Diagnosis. Solution. Result."
+          lead="Every case study follows the same structure and leads with the numbers that matter: revenue, CAC, conversion, retention, AOV, LTV, payback and margin."
+        >
+          <div className="mb-10">
+            <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+              {TRACK_RECORD.map((t) => (
+                <div key={t.label} className="flex flex-col-reverse bg-paper p-5 sm:p-6">
+                  <dt className="mt-2 text-sm text-ink-3">{t.label}</dt>
+                  <dd className="tabular whitespace-nowrap font-mono text-xl font-medium sm:text-3xl"><CountUp value={t.value} /></dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-xs text-ink-3">Experience of the founding team in mobile apps and e-commerce.</p>
+          </div>
+          <CaseStudyCards limit={2} />
+          <div className="mt-10">
+            <CtaLink href="/case-studies" cta="case_studies_all" variant="ghost">
+              All case studies
+            </CtaLink>
+          </div>
+        </Section>
+      )}
 
       {/* EXPERIMENTATION LAB */}
       <Section

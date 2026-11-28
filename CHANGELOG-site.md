@@ -1,0 +1,92 @@
+# CHANGELOG-site: soften unverifiable claims, hide case-study numbers
+
+Branch: `site/soften-claims` (from `main`). Preview only: nothing here is merged or deployed to production.
+
+## Fast revert
+
+- **Everything:** `git revert <commit>` or close the PR. `main` is untouched.
+- **Case-study numbers only:** in `src/config/flags.ts` change `SHOW_CASE_STUDIES = false` to `true`. One line restores the home section 07, the Arabic section 07, the Track record block on `/diagnostic`, the nav and footer links, the `/case-studies` routes, the sitemap entries and the case-study link in reports.
+- `src/content/case-studies.ts` is unchanged. All case-study text still lives there.
+
+## Part 1. Softened strings
+
+To restore any row, put the "Original" text back in the file named.
+
+| # | File | Original | New | Reason |
+|---|------|----------|-----|--------|
+| 1 | `src/app/page.tsx` (hero) | A better growth system usually does more for a business than more marketing. | We believe fixing the growth system often comes before buying more marketing. | "Usually does more" is a result claim we cannot prove yet. Now stated as a belief. |
+| 2 | `src/app/page.tsx` (section 01 lead) | …pushing more volume into a leaking system **only makes** each new customer more expensive. | …pushing more volume into a leaking system **can make** each new customer more expensive. | Absolute claim softened. |
+| 3 | `src/app/page.tsx` (section 02 lead) | Every engagement and every diagnostic runs on the same framework, so we can see where growth is constrained and what fixing it is worth. | Our diagnostic and our work use the same framework, so we can see where growth is constrained and what fixing it is worth. | "Every engagement" implies a track record of engagements. |
+| 4 | `src/app/page.tsx` (report features, "Benchmarks and progress") | How you compare with businesses like yours, and what changed since last time. | How your figures compare with our preliminary reference ranges, and what changed since last time. | We have no validated peer dataset. The ranges are preliminary. |
+| 5 | `src/app/page.tsx` (case-study caption) | Track record of the Growx Era team in mobile apps, SaaS and e-commerce across KSA and the GCC. | Experience of the founding team in mobile apps and e-commerce. | Scope narrowed to what the founders can stand behind. Sits inside the hidden section 07, so it is not visible while the flag is false. |
+| 6 | `src/content/site-content.ts` (Growth Partnership) | …execution oversight, accountable to commercial outcomes. | …execution oversight, with target metrics we agree with you and review together. Results are not guaranteed. | Removes an implied outcome guarantee. |
+| 7 | `src/content/site-content.ts` (Tracking) | …and make sure attribution is accurate, so marketing spend, experiments and decisions run on real numbers. We have done this on every project we have worked on. | …and test tracking and document known attribution gaps, so marketing spend, experiments and decisions run on real numbers. | "Accurate" is not guaranteed and "every project" cannot be proven. |
+| 8 | `src/content/faq.ts` ("How accurate is the result?") | …compared with Growx Era's working benchmark ranges for your type of business. | …compared with our preliminary reference ranges for your type of business. | Same as row 4. |
+
+Note: the diff was applied by exact string replacement (each old string matched once) instead of `git apply`, because the diff's timestamps and line offsets were for a different checkout. The resulting text is identical to the diff.
+
+## Part 2. Case-study numbers hidden behind `SHOW_CASE_STUDIES`
+
+| # | File | What changed while the flag is false |
+|---|------|--------------------------------------|
+| A | `src/config/flags.ts` (new) | Holds the flag, with a comment explaining how to restore. |
+| B | `src/app/page.tsx` | Section 07 "Case studies" is not rendered: TRACK_RECORD stats, caption, `CaseStudyCards` and the "All case studies" link. |
+| C | `src/app/ar/page.tsx` | Arabic section 07 not rendered (TRACK stats, caption, two case cards, "كل دراسات الحالة" link). |
+| D | `src/components/diagnostic/DiagnosticLanding.tsx` | "Track record" block (same TRACK_RECORD numbers) not rendered. |
+| E | `src/config/site.ts` | "Case studies" removed from the main menu (header, desktop and mobile). |
+| F | `src/components/site/Footer.tsx` | `/case-studies` removed from footer links (English and Arabic). |
+| G | `src/app/sitemap.ts` | `/case-studies` and every `/case-studies/<slug>` removed. |
+| H | `src/app/case-studies/page.tsx` | Returns `notFound()`. `robots.index` is false. |
+| I | `src/app/case-studies/[slug]/page.tsx` | `generateStaticParams` returns nothing, metadata is empty and the page returns `notFound()`. |
+| J | `src/components/report/ReportView.tsx` | The "Case study: …" link in recommendations is not rendered. |
+
+### Search results for 100K, 116, 700K, 2M, LTV:CAC, "every project"
+
+| Term | Where it appears | Status |
+|------|------------------|--------|
+| 100K / 116 / 700K / 2M / LTV:CAC | `src/content/case-studies.ts` (case data and `TRACK_RECORD`) | Unchanged on purpose. Only reachable through hidden pages. |
+| same | `src/app/page.tsx` via `TRACK_RECORD` | Hidden (B) |
+| same | `src/app/ar/page.tsx` constants `TRACK` and `CASES` | Hidden (C). The constants stay in the source. |
+| same | `src/components/diagnostic/DiagnosticLanding.tsx` via `TRACK_RECORD` | Hidden (D) |
+| same | `src/components/visuals/CaseCharts.tsx` | Only used by case-study pages (H, I). Hidden. |
+| LTV:CAC | `src/lib/diagnostic/scoring.ts:189` | Not a claim. It labels the user's own ratio in the report. Left alone. |
+| "every project" | `src/content/site-content.ts` | Removed (row 7). |
+| 100K / 2M | comment in `src/components/ui/CountUp.tsx` | Code comment only. Not public. |
+| Home hero, metadata, structured data, OG | none | No case-study numbers found in `src/app/layout.tsx`, `opengraph-image.tsx` or `src/config/site.ts`. |
+
+Still visible by design: the diagnostic engine can attach a `caseStudy` slug to a recommendation (`src/lib/diagnostic/recommendations.ts`). The slug is stored in saved reports but the link is not shown (J).
+
+Cosmetic: the home page now goes from section 06 to 08 because the section number "07" is hidden with its section. Left as is to keep the revert to one line.
+
+## Original text kept for restoring
+
+Everything below is also still in `src/content/case-studies.ts`.
+
+**Home section 07 (English)**
+- Eyebrow: Case studies
+- Title: Problem. Diagnosis. Solution. Result.
+- Lead: Every case study follows the same structure and leads with the numbers that matter: revenue, CAC, conversion, retention, AOV, LTV, payback and margin.
+- Link: All case studies
+
+**TRACK_RECORD**
+- 0 → 100K: Users in 8 months
+- −70%: CAC, SAR 116 → SAR 35
+- 4:1: LTV:CAC sustained
+- SAR 2M+: Attributable revenue
+
+**Diagnostic landing, Track record block**
+- Eyebrow: Track record. Title: Built by operators who have done it.
+- Caption: Track record of the Growx Era team in mobile apps, SaaS and e-commerce across KSA and the GCC.
+
+**Arabic section 07**
+- Eyebrow: دراسات الحالة. Title: المشكلة. التشخيص. الحل. النتيجة.
+- Lead: تُعرض كل دراسة حالة بالهيكل نفسه، وتبدأ بالمؤشرات الأساسية: الإيراد، وتكلفة الاستحواذ (CAC)، ومعدل التحويل، ومعدل الاحتفاظ، ومتوسط قيمة الطلب (AOV)، والقيمة الدائمة للعميل (LTV)، وفترة استرداد التكلفة (Payback)، وهامش الربح.
+- Caption: سجل إنجازات فريق Growx Era في التطبيقات وSaaS والتجارة الإلكترونية في السعودية والخليج.
+- Stats: 0 → 100K مستخدم خلال 8 أشهر · −70% تكلفة الاستحواذ (CAC)، من 116 إلى 35 ريالاً · 4:1 نسبة LTV:CAC مستدامة · SAR 2M+ إيرادات منسوبة
+- Link: كل دراسات الحالة
+
+**Case studies (titles and headline metrics)**
+1. `car-wash-app-0-to-100k-users`: From 0 to 100,000 users in 8 months, with CAC down 70%. Users 0 → 100K (in 8 months); CAC −70% (SAR 116 → SAR 35); Activation 28% → 40% (+43%); LTV:CAC 4:1 (CAC payback under 1 month).
+2. `perfume-store-100k-to-700k-monthly`: A perfume store that grew monthly revenue from SAR 100K to SAR 700K. Monthly revenue 100K → 700K; Growth 7×; Sales channels 1 → 3 (website, Amazon, Meta).
+3. `multi-branch-lifecycle-crm`: A CRM automation system that lifted repeat bookings by 25% across 6 branches. Repeat bookings +25%; Churn −12%; New customers from referral 15%; Branches 6.
+4. `edtech-full-funnel-growth`: A full-funnel growth system that lifted conversions by 18%. Conversions +18%; Activation rate +20%; Email engagement +15%; Retention levers found 3.

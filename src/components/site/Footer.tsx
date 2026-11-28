@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CHROME, isArabicPath } from "@/config/chrome";
 import { SITE } from "@/config/site";
+import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { Container } from "@/components/ui/Section";
 import { Wordmark } from "./Wordmark";
 import { ConsentSettingsButton } from "./ConsentBanner";
@@ -13,7 +14,7 @@ const FOOTER_LINKS = [
   "/advisor",
   "/account",
   "/services",
-  "/case-studies",
+  ...(SHOW_CASE_STUDIES ? ["/case-studies"] : []),
   "/experimentation-lab",
   "/insights",
   "/contact",

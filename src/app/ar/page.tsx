@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Container } from "@/components/ui/Section";
 import { SITE } from "@/config/site";
+import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { EXPERIMENTS } from "@/content/experiments";
 import { CountUp } from "@/components/ui/CountUp";
 
@@ -430,55 +431,57 @@ export default function ArabicHome() {
       </Block>
 
       {/* CASE STUDIES */}
-      <Block
-        index="07"
-        eyebrow="دراسات الحالة"
-        title="المشكلة. التشخيص. الحل. النتيجة."
-        lead="تُعرض كل دراسة حالة بالهيكل نفسه، وتبدأ بالمؤشرات الأساسية: الإيراد، وتكلفة الاستحواذ (CAC)، ومعدل التحويل، ومعدل الاحتفاظ، ومتوسط قيمة الطلب (AOV)، والقيمة الدائمة للعميل (LTV)، وفترة استرداد التكلفة (Payback)، وهامش الربح."
-      >
-        <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
-          {TRACK.map((t) => (
-            <div key={t.label} className="flex flex-col-reverse bg-paper p-5 sm:p-6">
-              <dt className="mt-2 text-sm text-ink-3">{t.label}</dt>
-              <dd dir="ltr" className="tabular whitespace-nowrap text-right font-mono text-xl font-medium sm:text-3xl">
-                <CountUp value={t.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-3 text-xs text-ink-3">سجل إنجازات فريق Growx Era في التطبيقات وSaaS والتجارة الإلكترونية في السعودية والخليج.</p>
-        <ul className="mt-10 grid gap-6 lg:grid-cols-2">
-          {CASES.map((c) => (
-            <li key={c.slug}>
-              <Link href={`/case-studies/${c.slug}`} className="group block h-full border border-line bg-card p-6 transition-colors hover:border-ink sm:p-8">
-                <p className="text-sm text-ink-3">{c.sector}</p>
-                <h3 className="mt-4 text-h3 font-semibold">{c.title}</h3>
-                <p className="mt-3 text-sm text-ink-2">
-                  <span className="font-medium text-ink">رافعة النمو:</span> {c.lever}
-                </p>
-                <dl className={`mt-6 grid gap-px border border-line bg-line ${c.metrics.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-                  {c.metrics.map((m) => (
-                    <div key={m.label} className="bg-card p-3">
-                      <dt className="text-xs text-ink-3">{m.label}</dt>
-                      <dd dir="ltr" className="tabular mt-1 text-right font-mono text-xl font-medium">
-                        <CountUp value={m.value} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-6 text-sm text-ink-2 group-hover:text-ink">
-                  اقرأ الحالة (بالإنجليزية) <span aria-hidden>←</span>
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10">
-          <CtaLink href="/case-studies" cta="ar_case_studies_all" variant="ghost">
-            كل دراسات الحالة
-          </CtaLink>
-        </div>
-      </Block>
+      {SHOW_CASE_STUDIES && (
+        <Block
+          index="07"
+          eyebrow="دراسات الحالة"
+          title="المشكلة. التشخيص. الحل. النتيجة."
+          lead="تُعرض كل دراسة حالة بالهيكل نفسه، وتبدأ بالمؤشرات الأساسية: الإيراد، وتكلفة الاستحواذ (CAC)، ومعدل التحويل، ومعدل الاحتفاظ، ومتوسط قيمة الطلب (AOV)، والقيمة الدائمة للعميل (LTV)، وفترة استرداد التكلفة (Payback)، وهامش الربح."
+        >
+          <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+            {TRACK.map((t) => (
+              <div key={t.label} className="flex flex-col-reverse bg-paper p-5 sm:p-6">
+                <dt className="mt-2 text-sm text-ink-3">{t.label}</dt>
+                <dd dir="ltr" className="tabular whitespace-nowrap text-right font-mono text-xl font-medium sm:text-3xl">
+                  <CountUp value={t.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-ink-3">سجل إنجازات فريق Growx Era في التطبيقات وSaaS والتجارة الإلكترونية في السعودية والخليج.</p>
+          <ul className="mt-10 grid gap-6 lg:grid-cols-2">
+            {CASES.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/case-studies/${c.slug}`} className="group block h-full border border-line bg-card p-6 transition-colors hover:border-ink sm:p-8">
+                  <p className="text-sm text-ink-3">{c.sector}</p>
+                  <h3 className="mt-4 text-h3 font-semibold">{c.title}</h3>
+                  <p className="mt-3 text-sm text-ink-2">
+                    <span className="font-medium text-ink">رافعة النمو:</span> {c.lever}
+                  </p>
+                  <dl className={`mt-6 grid gap-px border border-line bg-line ${c.metrics.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+                    {c.metrics.map((m) => (
+                      <div key={m.label} className="bg-card p-3">
+                        <dt className="text-xs text-ink-3">{m.label}</dt>
+                        <dd dir="ltr" className="tabular mt-1 text-right font-mono text-xl font-medium">
+                          <CountUp value={m.value} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-6 text-sm text-ink-2 group-hover:text-ink">
+                    اقرأ الحالة (بالإنجليزية) <span aria-hidden>←</span>
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10">
+            <CtaLink href="/case-studies" cta="ar_case_studies_all" variant="ghost">
+              كل دراسات الحالة
+            </CtaLink>
+          </div>
+        </Block>
+      )}
 
       {/* EXPERIMENTATION LAB */}
       <Block

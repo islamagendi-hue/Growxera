@@ -1,3 +1,5 @@
+import { SHOW_CASE_STUDIES } from "./flags";
+
 /** Brand and site-wide settings. Public values only: never put secrets here. */
 export const SITE = {
   name: "Growx Era",
@@ -20,7 +22,7 @@ export const SITE = {
 export const NAV = [
   { href: "/diagnostic", label: "Growth Diagnostic" },
   { href: "/how-we-work", label: "How it works" },
-  { href: "/case-studies", label: "Case studies" },
+  ...(SHOW_CASE_STUDIES ? [{ href: "/case-studies", label: "Case studies" }] : []),
   { href: "/advisor", label: "Talk to an advisor" },
 ];
 

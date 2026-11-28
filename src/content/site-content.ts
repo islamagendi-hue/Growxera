@@ -55,7 +55,7 @@ export const OFFERINGS = [
   {
     name: "Growth Partnership",
     line: "Build and scale with the team.",
-    text: "An ongoing partnership: strategy, experimentation and execution oversight, accountable to commercial outcomes.",
+    text: "An ongoing partnership: strategy, experimentation and execution oversight, with target metrics we agree with you and review together. Results are not guaranteed.",
     deliverables: ["Quarterly growth strategy", "Experimentation programme", "Leadership-level growth reviews"],
   },
 ];
@@ -77,7 +77,7 @@ export const STANDALONE_SERVICES = [
     id: "tracking",
     name: "Tracking Implementation & Event Mapping",
     line: "Data you can trust before you scale.",
-    text: "We map every event that matters across your funnel, implement the tracking end to end, and make sure attribution is accurate, so marketing spend, experiments and decisions run on real numbers. We have done this on every project we have worked on.",
+    text: "We map every event that matters across your funnel, implement the tracking end to end, and test tracking and document known attribution gaps, so marketing spend, experiments and decisions run on real numbers.",
     deliverables: [
       "Event map and tracking plan across the full funnel",
       "Implementation in your analytics, attribution and CRM tools",

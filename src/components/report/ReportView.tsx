@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ScoreBars } from "@/components/diagnostic/ScoreBars";
 import { getCaseStudy } from "@/content/case-studies";
+import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { DIMENSION_DESCRIPTIONS, DIMENSION_LABELS } from "@/lib/diagnostic/config";
 import type {
   BenchmarkSnapshot,
@@ -323,7 +324,7 @@ function Benchmarks({ items, reportId }: { items: BenchmarkSnapshot[]; reportId?
 }
 
 function RecommendationCard({ r, n, reportId }: { r: RecommendationSnapshot; n: number; reportId?: string }) {
-  const cs = r.caseStudy ? getCaseStudy(r.caseStudy) : undefined;
+  const cs = SHOW_CASE_STUDIES && r.caseStudy ? getCaseStudy(r.caseStudy) : undefined;
   return (
     <li className="grid gap-6 bg-paper p-6 sm:p-8 lg:grid-cols-12">
       <div className="lg:col-span-1">
