@@ -1,3 +1,4 @@
+import { intakePaused, pausedResponse } from "@/lib/server/intake";
 import { safeRedirect } from "@/lib/server/auth";
 import { sendSignInLink } from "@/lib/server/accounts";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
@@ -9,6 +10,7 @@ import { authRequestSchema } from "@/lib/server/schemas";
  * find out which emails have accounts.
  */
 export async function POST(req: Request) {
+  if (intakePaused()) return pausedResponse();
   if (!rateLimit(`auth:${clientKey(req)}`, 10, 10 * 60_000)) {
     return Response.json({ error: "Too many requests. Please wait a few minutes and try again." }, { status: 429 });
   }

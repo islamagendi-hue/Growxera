@@ -1,3 +1,4 @@
+import { intakePaused, pausedResponse } from "@/lib/server/intake";
 import { currentAccount } from "@/lib/server/auth";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { bookingSchema } from "@/lib/server/schemas";
@@ -5,6 +6,7 @@ import { bookReview } from "@/lib/server/advisor";
 
 /** Books a free 30-minute review in an open slot. */
 export async function POST(req: Request) {
+  if (intakePaused()) return pausedResponse();
   if (!rateLimit(`booking:${clientKey(req)}`, 6, 10 * 60_000)) {
     return Response.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
   }

@@ -1,3 +1,4 @@
+import { intakePaused, pausedResponse } from "@/lib/server/intake";
 import { CONSENT_TEXT, POLICY_VERSION } from "@/config/privacy";
 import { buildReport } from "@/lib/diagnostic/engine";
 import { sanitizeAnswers } from "@/lib/diagnostic/questions";
@@ -9,6 +10,7 @@ import { insert, updateById } from "@/lib/server/store";
 
 /** Captures a lead (from the diagnostic gate or the contact form) with its consents. */
 export async function POST(req: Request) {
+  if (intakePaused()) return pausedResponse();
   if (!rateLimit(`lead:${clientKey(req)}`, 8, 60_000)) {
     return Response.json({ error: "Too many requests. Please try again in a minute." }, { status: 429 });
   }

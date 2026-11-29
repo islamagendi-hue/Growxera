@@ -1,3 +1,5 @@
+import { ComingSoon } from "@/components/site/ComingSoon";
+import { intakePaused } from "@/lib/server/intake";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -8,6 +10,7 @@ import { currentAccount, safeRedirect } from "@/lib/server/auth";
 export const metadata: Metadata = { title: "Log in", robots: { index: false, follow: false } };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  if (intakePaused()) return <ComingSoon />;
   const sp = await searchParams;
   const next = typeof sp.next === "string" ? safeRedirect(sp.next) : undefined;
   if (await currentAccount()) redirect(next ?? "/account");

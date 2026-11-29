@@ -1,3 +1,5 @@
+import { ComingSoon } from "@/components/site/ComingSoon";
+import { intakePaused } from "@/lib/server/intake";
 import type { Metadata } from "next";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Container } from "@/components/ui/Section";
@@ -9,9 +11,11 @@ export const metadata: Metadata = {
   title: "Talk to Growx Era",
   description: "Talk to Growx Era about diagnosing and fixing what's holding your growth back.",
   alternates: { canonical: "/contact" },
+  ...(intakePaused() ? { robots: { index: false, follow: false } } : {}),
 };
 
 export default async function Contact({ searchParams }: PageProps<"/contact">) {
+  if (intakePaused()) return <ComingSoon />;
   const plan = (await searchParams).plan;
   const defaultMessage = typeof plan === "string" ? planMessage(plan) : undefined;
   return (
