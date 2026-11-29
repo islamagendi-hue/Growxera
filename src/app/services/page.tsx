@@ -7,7 +7,7 @@ import { CAPABILITIES, OFFERINGS, STANDALONE_SERVICES } from "@/content/site-con
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Growth Diagnostic, Growth Transformation and Growth Partnership, plus MVP builds and tracking implementation: one path from finding the problem to scaling the solution.",
+  description: "Growth Diagnostic, Growth Transformation and Growth Partnership, plus MVP builds and tracking plans: one path from finding the problem to scaling the solution.",
   alternates: { canonical: "/services" },
 };
 

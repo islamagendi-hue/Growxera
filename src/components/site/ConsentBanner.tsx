@@ -66,11 +66,11 @@ export function ConsentBanner() {
   );
 }
 
-export function ConsentSettingsButton({ label = CHROME.en.privacySettings }: { label?: string }) {
+export function ConsentSettingsButton({ label = CHROME.en.privacySettings, className = "" }: { label?: string; className?: string }) {
   return (
     <button
       type="button"
-      className="mt-3 text-start text-sm text-ink-2 underline-offset-4 hover:underline"
+      className={`mt-3 text-start text-sm text-ink-2 underline-offset-4 hover:underline ${className}`}
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
     >
       {label}
