@@ -1,3 +1,4 @@
+import { intakePaused, pausedResponse } from "@/lib/server/intake";
 import { currentAccount } from "@/lib/server/auth";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { advisorQuestionSchema } from "@/lib/server/schemas";
@@ -5,6 +6,7 @@ import { askAdvisor } from "@/lib/server/advisor";
 
 /** A question for a real advisor, about a report or working together. */
 export async function POST(req: Request) {
+  if (intakePaused()) return pausedResponse();
   if (!rateLimit(`advisor:${clientKey(req)}`, 6, 10 * 60_000)) {
     return Response.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
   }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Section";
+import { intakePaused } from "@/lib/server/intake";
 import { POLICY_VERSION, RETENTION } from "@/config/privacy";
 import { SITE } from "@/config/site";
 
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Privacy Notice",
   description: "How Growx Era collects, uses and protects personal data.",
   alternates: { canonical: "/privacy" },
+  ...(intakePaused() ? { robots: { index: false, follow: false } } : {}),
 };
 
 /** A legal detail still being finalised: shown highlighted in development, hidden on the live site. */

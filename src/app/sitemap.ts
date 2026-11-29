@@ -3,9 +3,13 @@ import { SITE } from "@/config/site";
 import { SHOW_CASE_STUDIES } from "@/config/flags";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { INSIGHTS } from "@/content/insights";
+import { intakePaused } from "@/lib/server/intake";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  // While intake is paused (LEAD_INTAKE_ENABLED=false) the intake pages and the privacy notice stay out of the sitemap.
+  const paused = intakePaused();
+  const PAUSED_OUT = ["/diagnostic", "/advisor", "/contact", "/privacy"];
   return [
     { path: "/", priority: 1 },
     { path: "/diagnostic", priority: 0.9 },
@@ -20,5 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/advisor", priority: 0.8 },
     { path: "/contact", priority: 0.5 },
     { path: "/privacy", priority: 0.2 },
-  ].map(({ path, priority }) => ({ url: `${SITE.url}${path}`, lastModified: now, changeFrequency: "monthly", priority }));
+  ]
+    .filter(({ path }) => !(paused && PAUSED_OUT.includes(path)))
+    .map(({ path, priority }) => ({ url: `${SITE.url}${path}`, lastModified: now, changeFrequency: "monthly", priority }));
 }
