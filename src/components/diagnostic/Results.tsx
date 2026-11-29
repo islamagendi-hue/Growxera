@@ -85,7 +85,7 @@ export function Results({
               <p className="eyebrow">Step 2 · Your full report</p>
               <h2 className="mt-4 text-h2 font-semibold">See your recommendations and how you compare.</h2>
               <p className="mt-4 text-ink-2">
-                See your Growth Score, seven dimension scores and main bottleneck right away. Add your name, work email and company to get the full report, saved to your account.
+                See your Growth Score, seven dimension scores and main bottleneck right away. Add your name, work email and company to get the full report, with a link to save it to your account.
               </p>
               <ul className="mt-8 space-y-3">
                 {[

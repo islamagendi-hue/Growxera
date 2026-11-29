@@ -75,12 +75,12 @@ export const STANDALONE_SERVICES = [
   },
   {
     id: "tracking",
-    name: "Tracking Implementation & Event Mapping",
+    name: "Tracking Plan & Event Mapping",
     line: "Data you can trust before you scale.",
     text: "We map the events that matter across your funnel and write the full tracking plan. Your developers implement it.",
     deliverables: [
       "Event map and tracking plan across the full funnel",
-      "Implementation in your analytics, attribution and CRM tools",
+      "Implementation guidance for your developers across your analytics, attribution and CRM tools",
       "QA of events and attribution, plus funnel and cohort dashboards",
     ],
   },

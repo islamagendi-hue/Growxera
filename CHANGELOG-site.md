@@ -224,3 +224,22 @@ Notes:
 - The site description stays short and keeps the GCC line. The AI line was not added to it.
 - The Arabic page already said "الشركات الصغيرة والمتوسطة في الخليج", so no Arabic change was needed for the spelled-out term.
 - The sentence says "AI agents research, analyse and diagnose ... continuously". That describes how the owner says Growx Era works. It should only stay on the site while that is true in practice.
+
+## Part 7. Review fixes on PR #27 (wording only)
+
+A review of the whole PR diff for claims that may not be true. Only clear wording problems were softened; nothing new was claimed. Privacy and consent text was not touched. To restore, put the "Original" text back in the file named.
+
+| File | Original | New | Why |
+|------|----------|-----|-----|
+| `src/content/site-content.ts` (offering name) | Tracking Implementation & Event Mapping | Tracking Plan & Event Mapping | We write the plan and the developers implement it, so "Implementation" in the name contradicted the new description. |
+| `src/content/site-content.ts` (first deliverable) | Implementation in your analytics, attribution and CRM tools | Implementation guidance for your developers across your analytics, attribution and CRM tools | Same. |
+| `src/app/services/page.tsx` (meta description) | …plus MVP builds and tracking implementation: one path… | …plus MVP builds and tracking plans: one path… | Same. |
+| `src/app/ar/page.tsx` (Arabic offering name) | تنفيذ التتبع وخريطة الأحداث | خطة التتبع وخريطة الأحداث | Arabic version of the same fix. |
+| `src/components/diagnostic/Results.tsx` (step 2 text) | …to get the full report, saved to your account. | …to get the full report, with a link to save it to your account. | For a visitor who is not signed in, the report is saved only after they open the emailed link. |
+
+### Found and not changed (needs the owner)
+
+- **The AI agents sentence** (`src/app/page.tsx` and `src/app/ar/page.tsx`, the paragraph under the hero subhead) says AI agents diagnose "continuously" and that "a person reviews and approves every final recommendation". In the code, the diagnostic report is produced by a fixed scoring and rules engine at the moment the visitor submits (`src/lib/diagnostic/engine.ts`), with no AI call and no human approval step; an advisor reviews a report only when the visitor asks. The wording is the owner's, so it was left as written. It should stay only if it is true for the real process.
+- **Case-study text** in `src/content/case-studies.ts` says "tracking implementation" and is hidden while `SHOW_CASE_STUDIES` is false. Review it before turning the flag on.
+- **Older text outside this PR** that makes data-handling statements while the privacy notice is a draft: the diagnostic landing "Private" and "Yours to delete" promises (`src/components/diagnostic/DiagnosticLanding.tsx`) and the data answers in `src/content/faq.ts` and `src/app/ar/page.tsx`. They were not changed.
+- Smaller points, left as the owner wrote them: "reviewed with your team every week" (how-we-work), "Data you can trust before you scale" (tracking offer line), and "How a Growx Era engagement runs" in the how-we-work meta description.
