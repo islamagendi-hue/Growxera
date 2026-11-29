@@ -6,7 +6,7 @@ export const SITE = {
   wordmark: { left: "GROWX", right: "ERA" },
   title: "Growx Era | Find what limits your growth",
   description:
-    "Take a free diagnostic to see your Growth Score and likely bottleneck. Growth work for SMBs in the GCC.",
+    "Take a free diagnostic to see your Growth Score and likely bottleneck. Growth work for small and mid-sized businesses in the GCC.",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")

@@ -237,6 +237,9 @@ export default function ArabicHome() {
             <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
               نساعد الشركات الصغيرة والمتوسطة في الخليج على تحديد ما يعيق نموها، ثم إصلاحه أو بناء ما ينقصها.
             </p>
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-ink-2">
+              وكلاء ذكاء اصطناعي يبحثون ويحللون ويشخّصون نموك باستمرار بناءً على أرقامك، ويراجع إنسان كل توصية نهائية ويعتمدها.
+            </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <CtaLink href="/diagnostic" cta="ar_hero_diagnose">
                 ابدأ تشخيص النمو المجاني (بالإنجليزية)

@@ -204,3 +204,23 @@ Items 7, 8, 12, 16 to 19, 24 to 29, 31, 32 and the [NEED] items (author byline, 
 
 - The Tracking offer deliverables on /services still say "Implementation in your analytics, attribution and CRM tools" and "QA of events and attribution". They now contradict "Your developers implement it".
 - GA4 enhanced measurement ("page changes based on browser history events", outbound clicks) is set in the GA4 property, not in the site code. If it is on, GA4 can still record the real page address on those events.
+
+## Part 6. USP wording (PROPOSAL, same branch `site/audit-fixes`)
+
+Wording only. No proof, testimonials, results, prices or client names were added. The AI line says nothing about how many agents, speed, accuracy or results. The "a person approves" part is explicit.
+
+**Restore:** put the "Before" text back in the file named, or delete the added paragraph. To undo this whole part, revert the commit named in the PR for "USP wording".
+
+| File | Before | After |
+|------|--------|-------|
+| `src/app/page.tsx` (hero subhead) | We help SMBs in the GCC find what limits their growth, then fix it or build what's missing. | We help small and mid-sized businesses in the GCC find what limits their growth, then fix it or build what's missing. |
+| `src/app/page.tsx` (new paragraph under the hero subhead, no new section) | (none) | AI agents research, analyse and diagnose your growth continuously, based on your numbers. A person reviews and approves every final recommendation. |
+| `src/app/ar/page.tsx` (new paragraph under the hero subhead) | (none) | وكلاء ذكاء اصطناعي يبحثون ويحللون ويشخّصون نموك باستمرار بناءً على أرقامك، ويراجع إنسان كل توصية نهائية ويعتمدها. |
+| `src/config/site.ts` (`SITE.description`) | Take a free diagnostic to see your Growth Score and likely bottleneck. Growth work for SMBs in the GCC. | Take a free diagnostic to see your Growth Score and likely bottleneck. Growth work for small and mid-sized businesses in the GCC. |
+| `src/config/chrome.ts` (English footer line) | Growth work for SMBs in the GCC. We find what limits growth, then fix it or build what's missing. | Growth work for small and mid-sized businesses in the GCC. We find what limits growth, then fix it or build what's missing. |
+
+Notes:
+- "SMBs" is now spelled out as "small and mid-sized businesses" everywhere it was public copy. The GCC wording is unchanged.
+- The site description stays short and keeps the GCC line. The AI line was not added to it.
+- The Arabic page already said "الشركات الصغيرة والمتوسطة في الخليج", so no Arabic change was needed for the spelled-out term.
+- The sentence says "AI agents research, analyse and diagnose ... continuously". That describes how the owner says Growx Era works. It should only stay on the site while that is true in practice.

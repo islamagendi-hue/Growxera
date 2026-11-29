@@ -29,7 +29,7 @@ export const CHROME = {
     diagnose: "Diagnose your growth",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    tagline: "Growth work for SMBs in the GCC. We find what limits growth, then fix it or build what's missing.",
+    tagline: "Growth work for small and mid-sized businesses in the GCC. We find what limits growth, then fix it or build what's missing.",
     footerNav: "Footer",
     footer: {
       "/diagnostic": "Growth Diagnostic",

@@ -34,7 +34,10 @@ export default function Home() {
               Find what limits your growth, then fix it<span className="text-accent">.</span>
             </h1>
             <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              We help SMBs in the GCC find what limits their growth, then fix it or build what&apos;s missing.
+              We help small and mid-sized businesses in the GCC find what limits their growth, then fix it or build what&apos;s missing.
+            </p>
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-ink-2">
+              AI agents research, analyse and diagnose your growth continuously, based on your numbers. A person reviews and approves every final recommendation.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <CtaLink href="/diagnostic" cta="hero_diagnose">
