@@ -159,3 +159,7 @@ Edited: the six API routes above, `src/app/diagnostic/page.tsx`, `contact/page.t
 ### Restore
 
 To remove the switch completely, revert the merge commit of this PR. To turn it off without a code change, remove the variable and redeploy.
+
+### CI test stabilisation (test only)
+
+`src/lib/studio/access.test.ts`, the sign-in test "a code can't be reused", failed once in CI. It builds the authenticator code used at setup from the clock and expects it to be refused later. When the run crossed a 30 second step boundary (the CI run went from 05:18:58 to 05:19:02, across `:00`), the "used" code was a fresh one and was accepted. The product check is correct; the test now pins `Date` to the middle of a step (`freezeMidStep`). No file under `src/lib/studio` other than the test changed. To restore, remove the helper and its one call.

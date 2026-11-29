@@ -43,6 +43,13 @@ const OWNER = "owner@example.com";
 const PASSWORD = "correct horse battery staple";
 const step = (t = Date.now()) => Math.floor(t / 30_000);
 
+/**
+ * Pins Date to the middle of an authenticator step (the timers stay real). A test that reuses the code
+ * from setUp() needs setup and assertions in the same 30 s step; with the real clock a step boundary
+ * can fall between them (it did in CI, at hh:mm:00) and the "used" code is then a fresh one.
+ */
+const freezeMidStep = () => vi.useFakeTimers({ now: Math.floor(Date.now() / 30_000) * 30_000 + 15_000, toFake: ["Date"] });
+
 /** Creates credentials through the real setup flow; returns the authenticator secret. */
 async function setUp(): Promise<string> {
   const token = await createSetupToken();
@@ -138,6 +145,7 @@ describe("one-time setup", () => {
 
 describe("sign-in", () => {
   it("needs the right email, password and a fresh code; a code can't be reused", async () => {
+    freezeMidStep();
     const secret = await setUp();
     jar.clear();
     const now = Date.now();
