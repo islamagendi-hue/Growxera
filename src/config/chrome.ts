@@ -29,7 +29,7 @@ export const CHROME = {
     diagnose: "Diagnose your growth",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    tagline: "Growth systems for small and mid-sized businesses in the GCC, from building to scaling.",
+    tagline: "Growth work for small and mid-sized businesses in the GCC. We find what limits growth, then fix it or build what's missing.",
     footerNav: "Footer",
     footer: {
       "/diagnostic": "Growth Diagnostic",
@@ -75,7 +75,7 @@ export const CHROME = {
     diagnose: "ابدأ تشخيص النمو",
     openMenu: "افتح القائمة",
     closeMenu: "أغلق القائمة",
-    tagline: "أنظمة نمو للشركات الصغيرة والمتوسطة في دول الخليج، من البناء إلى التوسّع.",
+    tagline: "أعمال نمو للشركات الصغيرة والمتوسطة في الخليج. نحدد ما يعيق النمو، ثم نصلحه أو نبني ما ينقص.",
     footerNav: "روابط الموقع",
     footer: {
       "/diagnostic": "تشخيص النمو",

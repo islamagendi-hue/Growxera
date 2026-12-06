@@ -226,7 +226,7 @@ export function rangeFor(metric: string, a: Answers): { range: Range; basis: str
   if (type && def.byType?.[type.value]) return { range: def.byType[type.value], basis: type.label.toLowerCase() };
   const range = def.byModel[model];
   if (!range) return null;
-  const basis = type ? type.label.toLowerCase() : { ecommerce: "e-commerce", leadgen: "lead-driven businesses", subscription: "subscription businesses", other: "businesses like yours" }[model];
+  const basis = type ? type.label.toLowerCase() : { ecommerce: "e-commerce", leadgen: "lead-driven businesses", subscription: "subscription businesses", other: "your business type" }[model];
   return { range, basis };
 }
 

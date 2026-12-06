@@ -2,6 +2,7 @@ import { ComingSoon } from "@/components/site/ComingSoon";
 import { intakePaused } from "@/lib/server/intake";
 import type { Metadata } from "next";
 import { DiagnosticApp } from "@/components/diagnostic/DiagnosticApp";
+import { DiagnosticFooter } from "@/components/diagnostic/DiagnosticFooter";
 
 export const metadata: Metadata = {
   title: "Growth Diagnostic",
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 
 export default function DiagnosticPage() {
   if (intakePaused()) return <ComingSoon />;
-  return <DiagnosticApp />;
+  return (
+    <>
+      <DiagnosticApp />
+      <DiagnosticFooter />
+    </>
+  );
 }

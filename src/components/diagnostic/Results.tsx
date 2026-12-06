@@ -84,10 +84,13 @@ export function Results({
             <div className="lg:col-span-5">
               <p className="eyebrow">Step 2 · Your full report</p>
               <h2 className="mt-4 text-h2 font-semibold">See your recommendations and how you compare.</h2>
+              <p className="mt-4 text-ink-2">
+                See your Growth Score, seven dimension scores and main bottleneck right away. Add your name, work email and company to get the full report, with a link to save it to your account.
+              </p>
               <ul className="mt-8 space-y-3">
                 {[
                   "Up to 10 recommendations, ranked for your business",
-                  "Your metrics against the benchmark for businesses like yours",
+                  "Your metrics against our preliminary reference ranges for your business type",
                   `Estimated revenue opportunity in ${preview.currency}, where your data supports it`,
                   "Saved to your account, so you can track progress over time",
                 ].map((t) => (
@@ -112,6 +115,7 @@ export function Results({
                   if (r) onUnlocked?.(r);
                 }}
               />
+              <p className="mt-4 text-xs text-ink-3">Free · About 8 minutes · Full report needs your name, work email and company</p>
             </div>
           </div>
         </section>

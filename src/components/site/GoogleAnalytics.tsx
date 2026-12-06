@@ -1,7 +1,7 @@
 "use client";
 import Script from "next/script";
-import { useSyncExternalStore } from "react";
-import { analyticsAllowed, CONSENT_EVENT } from "@/lib/analytics/client";
+import { useEffect, useSyncExternalStore } from "react";
+import { analyticsAllowed, CONSENT_EVENT, ensureGtag } from "@/lib/analytics/client";
 
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID;
 
@@ -17,13 +17,10 @@ function subscribe(cb: () => void) {
 /** Loads Google Analytics 4 only when NEXT_PUBLIC_GA4_ID is set AND the visitor accepted analytics. */
 export function GoogleAnalytics() {
   const allowed = useSyncExternalStore(subscribe, analyticsAllowed, () => false);
+  // The stub and queue exist before gtag.js loads (and before the first event), see ensureGtag().
+  useEffect(() => {
+    if (GA4_ID && allowed) ensureGtag();
+  }, [allowed]);
   if (!GA4_ID || !allowed) return null;
-  return (
-    <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_ID)}`} strategy="afterInteractive" />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(GA4_ID)});`}
-      </Script>
-    </>
-  );
+  return <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_ID)}`} strategy="afterInteractive" />;
 }

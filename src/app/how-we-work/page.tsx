@@ -19,7 +19,7 @@ export default function HowWeWork() {
       <PageHero
         eyebrow="How we work"
         title="We find what's holding growth back, then build the system to fix it."
-        lead="Most growth problems are system problems. We work across the full system, from market to scale, and start every engagement with a diagnosis rather than a channel plan."
+        lead="Most growth problems are system problems. We work across the full system, from market to scale, and we start with a diagnosis before any channel plan."
         aside={<GrowthCurve />}
       />
       <Section index="01" eyebrow="The process" title="Three stages, one direction.">
@@ -43,14 +43,14 @@ export default function HowWeWork() {
         index="03"
         eyebrow="Principles"
         title="How we think about growth."
-        lead="Every engagement is judged on the numbers that reach the P&L, reviewed every week with your team from one trusted source."
+        lead="We judge our work on the numbers that reach your P&L, reviewed with your team every week from one agreed source."
         aside={<KpiDashboard />}
       >
         <ul className="grid gap-8 md:grid-cols-3">
           {[
             ["Diagnosis before prescription", "We don't recommend a channel, a tool or a campaign until we know where the constraint is."],
             ["Economics, not vanity metrics", "We measure what moves the P&L: revenue, CAC, payback, retention and margin."],
-            ["Systems that outlast us", "We build capability, data and rhythm into your team, so results hold after the engagement."],
+            ["Systems your team can run", "We build the data, skills and weekly rhythm into your team so they can keep running it."],
           ].map(([t, d]) => (
             <li key={t} className="border-t border-ink pt-6">
               <p className="font-medium">{t}</p>
