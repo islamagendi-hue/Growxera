@@ -173,12 +173,12 @@ ${b.reportUrl ? BUTTON(b.reportUrl, "Open my report") : ""}`,
 
 export function questionReceivedEmail(name: string, question: string): Email {
   const html = layout(
-    `${HI(name)}${P("Thanks for your question. A Growx Era advisor will reply by email, usually within one working day.")}
+    `${HI(name)}${P("Thanks for your question. A Growx Era advisor will reply by email.")}
 <div style="border-left:3px solid #0f6b4f;padding:4px 0 4px 14px;margin:0 0 20px;font-size:14px;color:#3d4541;line-height:1.6;white-space:pre-wrap">${esc(question)}</div>
 ${BUTTON(`${SITE.url}/account`, "Go to my account")}`,
     `You received this because you asked a question on ${esc(host())}.`,
   );
-  return { subject: "We've received your question", html, text: `Hi ${firstName(name)},\n\nThanks for your question. An advisor will reply by email, usually within one working day.\n\n"${question}"` };
+  return { subject: "We've received your question", html, text: `Hi ${firstName(name)},\n\nThanks for your question. A Growx Era advisor will reply by email.\n\n"${question}"` };
 }
 
 /** Internal notification to the advisor team. Plain and complete, so it can be acted on from the inbox. */

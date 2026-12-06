@@ -256,7 +256,7 @@ function FullReport({ report, reportId }: { report: DiagnosticReport; reportId?:
           <p>
             Methodology: scores use Growx Era&apos;s weighting (Market 10%, Value 10%, Acquisition 15%, Activation 15%, Retention 15%,
             Expansion 15%, Scale 20%). The primary bottleneck is chosen by Impact × Severity × Dependency, so the lowest score is not
-            automatically the bottleneck. Benchmarks are Growx Era working ranges for your business type, not published industry
+            automatically the bottleneck. These are Growx Era&apos;s preliminary reference ranges for your business type. They aren&apos;t published industry
             statistics.
           </p>
         </div>
@@ -286,7 +286,7 @@ function Benchmarks({ items, reportId }: { items: BenchmarkSnapshot[]; reportId?
             <h2 className="text-h3 font-semibold">Against the benchmark</h2>
           </div>
           <p className="text-ink-2 lg:col-span-8">
-            How your metrics compare with the working range for businesses like yours. A result far above the range is treated as
+            How your metrics compare with our preliminary reference ranges for your business type. A result far above the range is treated as
             a special case rather than a simple win.
           </p>
         </div>
@@ -315,7 +315,7 @@ function Benchmarks({ items, reportId }: { items: BenchmarkSnapshot[]; reportId?
         </ul>
         {worst && (
           <div className="mt-6">
-            <AdvisorCta reportId={reportId} context={`benchmark:${worst.metric}`} message={`${worst.label} is below the range for businesses like yours.`} />
+            <AdvisorCta reportId={reportId} context={`benchmark:${worst.metric}`} message={`${worst.label} is below our reference range for your business type.`} />
           </div>
         )}
       </div>

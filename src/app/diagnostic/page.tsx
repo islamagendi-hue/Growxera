@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DiagnosticApp } from "@/components/diagnostic/DiagnosticApp";
+import { DiagnosticFooter } from "@/components/diagnostic/DiagnosticFooter";
 
 export const metadata: Metadata = {
   title: "Growth Diagnostic",
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function DiagnosticPage() {
-  return <DiagnosticApp />;
+  return (
+    <>
+      <DiagnosticApp />
+      <DiagnosticFooter />
+    </>
+  );
 }

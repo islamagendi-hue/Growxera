@@ -14,7 +14,7 @@ const REPORT_PARTS = [
   ["Growth Score", "0–100 across seven growth dimensions."],
   ["Primary bottleneck", "Weighted by impact, severity and dependency, not just the lowest score."],
   ["Up to 10 recommendations", "Ranked by impact, the size of your gap and relevance to your business."],
-  ["Benchmarks and progress", "How you compare with businesses like yours, and what changed since last time."],
+  ["Benchmarks and progress", "How your figures compare with our preliminary reference ranges, and what changed since last time."],
 ];
 
 const STEPS = [
