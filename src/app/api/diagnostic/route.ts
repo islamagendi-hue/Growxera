@@ -1,3 +1,4 @@
+import { intakePaused, pausedResponse } from "@/lib/server/intake";
 import { buildReport, toPreview } from "@/lib/diagnostic/engine";
 import { sanitizeAnswers } from "@/lib/diagnostic/questions";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
@@ -13,6 +14,7 @@ import { insert } from "@/lib/server/store";
  * comes from /api/leads once the visitor shares name, email and company.
  */
 export async function POST(req: Request) {
+  if (intakePaused()) return pausedResponse();
   if (!rateLimit(`diag:${clientKey(req)}`, 20, 60_000)) {
     return Response.json({ error: "Too many requests. Please try again in a minute." }, { status: 429 });
   }

@@ -1,9 +1,11 @@
+import { intakePaused, pausedResponse } from "@/lib/server/intake";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { eventSchema } from "@/lib/server/schemas";
 import { insert } from "@/lib/server/store";
 
 /** First-party analytics sink. Clients only call this after analytics consent. No IPs are stored. */
 export async function POST(req: Request) {
+  if (intakePaused()) return pausedResponse();
   if (!rateLimit(`evt:${clientKey(req)}`, 120, 60_000)) return new Response(null, { status: 429 });
   const parsed = eventSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return new Response(null, { status: 400 });

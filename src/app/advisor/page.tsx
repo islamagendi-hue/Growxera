@@ -1,3 +1,5 @@
+import { ComingSoon } from "@/components/site/ComingSoon";
+import { intakePaused } from "@/lib/server/intake";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdvisorHub } from "@/components/advisor/AdvisorHub";
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
   title: "Talk to an advisor",
   description: "Ask a Growx Era advisor about your Growth Diagnostic, or book a free 30-minute review of your report.",
   alternates: { canonical: "/advisor" },
+  ...(intakePaused() ? { robots: { index: false, follow: false } } : {}),
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -40,6 +43,7 @@ async function loadReport(id: string | undefined, accountId: string | null) {
 }
 
 export default async function AdvisorPage({ searchParams }: PageProps<"/advisor">) {
+  if (intakePaused()) return <ComingSoon />;
   const sp = await searchParams;
   const account = await currentAccount();
   const report = await loadReport(typeof sp.report === "string" ? sp.report : undefined, account?.id ?? null);

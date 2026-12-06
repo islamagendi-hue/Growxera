@@ -254,3 +254,50 @@ A review of the whole PR diff for claims that may not be true. Only clear wordin
 - **Case-study text** in `src/content/case-studies.ts` says "tracking implementation" and is hidden while `SHOW_CASE_STUDIES` is false. Review it before turning the flag on.
 - **Older text outside this PR** that makes data-handling statements while the privacy notice is a draft: the diagnostic landing "Private" and "Yours to delete" promises (`src/components/diagnostic/DiagnosticLanding.tsx`) and the data answers in `src/content/faq.ts` and `src/app/ar/page.tsx`. They were not changed.
 - Smaller points, left as the owner wrote them: "reviewed with your team every week" (how-we-work), "Data you can trust before you scale" (tracking offer line), and "How a Growx Era engagement runs" in the how-we-work meta description.
+
+## Intake pause (PROPOSAL, branch `site/intake-pause`)
+
+A switch that pauses public data intake while the privacy notice is still a draft. **Shipping this code changes nothing live.** Only the exact value `false` (trimmed, any case) pauses. Unset, empty, `true` or anything else means everything works as today.
+
+### Pause
+
+1. In Vercel, open the project, then Settings, then Environment Variables.
+2. Add `LEAD_INTAKE_ENABLED` with the value `false` for **Production**.
+3. Redeploy production. Some pages are built ahead of time, so the new value only takes effect on a new deploy.
+
+### Resume
+
+1. Delete `LEAD_INTAKE_ENABLED` (or set it to `true`) for Production.
+2. Redeploy production.
+
+### What changes while paused
+
+| Area | Behaviour |
+|------|-----------|
+| `POST /api/diagnostic`, `/api/leads`, `/api/advisor`, `/api/booking`, `/api/auth/request`, `/api/events` | Answer `503` with `{"error":"paused"}` straight away. The body is not read, nothing is stored, no email is sent. `GET /api/booking/slots`, `/api/auth/verify`, the account routes and everything under Studio are untouched. |
+| `/diagnostic`, `/contact`, `/advisor`, `/login`, `/signup` | Show a "Coming soon" page instead of the form: "The free Growth Diagnostic is opening soon. We are finishing our privacy notice first." with a link back home. No dates, no prices. |
+| Buttons that point to `/diagnostic` | Unchanged. They land on the Coming soon page. |
+| Search engines | `noindex, nofollow` on `/diagnostic`, `/contact`, `/advisor` and `/privacy`. These four are removed from `sitemap.xml`. `robots.txt` disallows `/diagnostic`, `/contact`, `/advisor`, `/login` and `/signup`. |
+| Arabic | There are no Arabic intake pages. `/ar` links to the English pages, so the Coming soon page is English only. |
+
+When not paused, none of this applies and the site behaves as before.
+
+### Notes
+
+- `/signup` is paused too, because it uses the same sign-in route as `/login`.
+- `/privacy` stays visible and readable while paused. It is only marked noindex and left out of the sitemap.
+- A robots.txt `Disallow` stops crawlers from reading the `noindex` tag. For pages that are already indexed, remove the `Disallow` lines (in `src/app/robots.ts`) if the goal is to get them out of search faster.
+- Not covered by the switch: sign-in links already emailed (`/api/auth/verify`), report pages (`/report/[id]`), `/account` pages and the account profile and delete routes. They only work for people who already have a report or an account.
+
+### Files
+
+New: `src/lib/server/intake.ts`, `src/lib/server/intake.test.ts`, `src/components/site/ComingSoon.tsx`.
+Edited: the six API routes above, `src/app/diagnostic/page.tsx`, `contact/page.tsx`, `advisor/page.tsx`, `login/page.tsx`, `signup/page.tsx`, `privacy/page.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`.
+
+### Restore
+
+To remove the switch completely, revert the merge commit of this PR. To turn it off without a code change, remove the variable and redeploy.
+
+### CI test stabilisation (test only)
+
+`src/lib/studio/access.test.ts`, the sign-in test "a code can't be reused", failed once in CI. It builds the authenticator code used at setup from the clock and expects it to be refused later. When the run crossed a 30 second step boundary (the CI run went from 05:18:58 to 05:19:02, across `:00`), the "used" code was a fresh one and was accepted. The product check is correct; the test now pins `Date` to the middle of a step (`freezeMidStep`). No file under `src/lib/studio` other than the test changed. To restore, remove the helper and its one call.
