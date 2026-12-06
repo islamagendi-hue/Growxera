@@ -207,6 +207,17 @@ Items 7, 8, 12, 16 to 19, 24 to 29, 31, 32 and the [NEED] items (author byline, 
 
 ## Part 6. USP wording (PROPOSAL, same branch `site/audit-fixes`)
 
+**Status: the two AI paragraphs below were removed (held back).** The live diagnostic is a fixed rules engine with no AI and no human approval step, so the text must not be published yet. The "small and mid-sized businesses in the GCC" wording stays everywhere.
+
+**Held back until the AI agents and the human approval step actually exist; restore by re-adding these two paragraphs.**
+
+The removed text, exactly as it was (each was a `<p className="mt-4 max-w-[52ch] leading-relaxed text-ink-2">` directly under the hero subhead, before the buttons):
+
+- `src/app/page.tsx`: AI agents research, analyse and diagnose your growth continuously, based on your numbers. A person reviews and approves every final recommendation.
+- `src/app/ar/page.tsx`: وكلاء ذكاء اصطناعي يبحثون ويحللون ويشخّصون نموك باستمرار بناءً على أرقامك، ويراجع إنسان كل توصية نهائية ويعتمدها.
+
+Nothing replaced them. The rows below describe what Part 6 first did; the two "new paragraph" rows are no longer in the code.
+
 Wording only. No proof, testimonials, results, prices or client names were added. The AI line says nothing about how many agents, speed, accuracy or results. The "a person approves" part is explicit.
 
 **Restore:** put the "Before" text back in the file named, or delete the added paragraph. To undo this whole part, revert the commit named in the PR for "USP wording".
@@ -239,7 +250,7 @@ A review of the whole PR diff for claims that may not be true. Only clear wordin
 
 ### Found and not changed (needs the owner)
 
-- **The AI agents sentence** (`src/app/page.tsx` and `src/app/ar/page.tsx`, the paragraph under the hero subhead) says AI agents diagnose "continuously" and that "a person reviews and approves every final recommendation". In the code, the diagnostic report is produced by a fixed scoring and rules engine at the moment the visitor submits (`src/lib/diagnostic/engine.ts`), with no AI call and no human approval step; an advisor reviews a report only when the visitor asks. The wording is the owner's, so it was left as written. It should stay only if it is true for the real process.
+- **The AI agents sentence** (`src/app/page.tsx` and `src/app/ar/page.tsx`, the paragraph under the hero subhead) says AI agents diagnose "continuously" and that "a person reviews and approves every final recommendation". In the code, the diagnostic report is produced by a fixed scoring and rules engine at the moment the visitor submits (`src/lib/diagnostic/engine.ts`), with no AI call and no human approval step; an advisor reviews a report only when the visitor asks. The owner's wording was first left as written; it was then removed (held back), see Part 6.
 - **Case-study text** in `src/content/case-studies.ts` says "tracking implementation" and is hidden while `SHOW_CASE_STUDIES` is false. Review it before turning the flag on.
 - **Older text outside this PR** that makes data-handling statements while the privacy notice is a draft: the diagnostic landing "Private" and "Yours to delete" promises (`src/components/diagnostic/DiagnosticLanding.tsx`) and the data answers in `src/content/faq.ts` and `src/app/ar/page.tsx`. They were not changed.
 - Smaller points, left as the owner wrote them: "reviewed with your team every week" (how-we-work), "Data you can trust before you scale" (tracking offer line), and "How a Growx Era engagement runs" in the how-we-work meta description.
